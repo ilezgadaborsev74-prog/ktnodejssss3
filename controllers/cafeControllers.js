@@ -3,7 +3,10 @@ class CafeController {
   async createCafe(req, res) {
     try {
       const {name, address, image, menu, userId} = req.body;
-
+      let cover = req.body.cover;
+      if (req.files && req.files.cover){
+        cover = await fileService.saveFile(req.file.cover)
+      }
       const newCafe = await Cafe.create({
         name, address, image, menu, userId
       } )
